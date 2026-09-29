@@ -1,340 +1,233 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRightIcon,
-  CheckCircleIcon,
   CodeBracketIcon,
   ServerIcon,
-  PaintBrushIcon,
+  CircleStackIcon,
   WrenchScrewdriverIcon,
 } from '@heroicons/react/24/outline';
 import { personalInfo } from '../data';
 
-const techStacks = {
-  frontend: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-  backend: ['Node.js', 'Express', 'Python', 'PHP', 'REST APIs'],
-  database: ['PostgreSQL', 'Supabase', 'SQL', 'Prisma'],
-  tools: ['Git', 'GitHub', 'Figma', 'VS Code', 'Vercel'],
-};
-
-const approach = [
+const toolkit = [
   {
-    number: '01',
-    title: 'Understand',
-    description:
-      'I start by understanding the problem, the users, and what the product actually needs to accomplish.',
+    icon: CodeBracketIcon,
+    title: 'Frontend',
+    description: 'Responsive, accessible interfaces.',
+    skills: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
   },
   {
-    number: '02',
-    title: 'Build',
-    description:
-      'I turn ideas into clean interfaces, reliable APIs, and maintainable systems using modern technologies.',
+    icon: ServerIcon,
+    title: 'Backend',
+    description: 'APIs and server-side logic.',
+    skills: ['Node.js', 'Express', 'Python', 'PHP', 'REST APIs'],
   },
   {
-    number: '03',
-    title: 'Improve',
-    description:
-      'I test, debug, optimize, and refine the product until the experience feels right.',
+    icon: CircleStackIcon,
+    title: 'Database',
+    description: 'Data models and reliable storage.',
+    skills: ['PostgreSQL', 'Supabase', 'SQL', 'Prisma'],
+  },
+  {
+    icon: WrenchScrewdriverIcon,
+    title: 'Tools',
+    description: 'How I design, test and ship.',
+    skills: ['Git', 'GitHub', 'Figma', 'VS Code', 'Vercel'],
   },
 ];
 
-const SkillGroup = ({ icon: Icon, title, description, skills }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: '-80px' }}
-    transition={{ duration: 0.5 }}
-    className="group rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition-all duration-300 hover:border-blue-500/30 hover:bg-white/[0.04]"
-  >
-    <div className="mb-5 flex items-start justify-between">
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10">
-        <Icon className="h-5 w-5 text-blue-400" />
-      </div>
+const approach = [
+  {
+    title: 'Understand',
+    text: 'I start with the problem, the people using the product, and what it has to accomplish.',
+  },
+  {
+    title: 'Build',
+    text: 'I turn that into clean interfaces, reliable APIs and code that is easy to maintain.',
+  },
+  {
+    title: 'Improve',
+    text: 'I test, debug and refine until the product feels right, then keep improving it.',
+  },
+];
 
-      <span className="font-mono text-xs text-gray-600">
-        {skills.length.toString().padStart(2, '0')} skills
-      </span>
-    </div>
-
-    <h3 className="text-lg font-bold text-white">{title}</h3>
-
-    <p className="mt-2 text-sm leading-6 text-gray-500">
-      {description}
-    </p>
-
-    <div className="mt-5 flex flex-wrap gap-2">
-      {skills.map((skill) => (
-        <span
-          key={skill}
-          className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-gray-300 transition hover:border-blue-500/30 hover:text-blue-300"
-        >
-          {skill}
-        </span>
-      ))}
-    </div>
-  </motion.div>
-);
+const values = [
+  'Clean, maintainable code',
+  'Responsive and accessible interfaces',
+  'Reliable backend systems and APIs',
+  'Continuous learning',
+];
 
 const About = () => {
+  const reduce = useReducedMotion();
+
+  // Reveal each major block once as it scrolls in; disabled for reduced motion
+  const reveal = reduce
+    ? {}
+    : {
+        initial: { opacity: 0, y: 16 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, margin: '-60px' },
+        transition: { duration: 0.6, ease: 'easeOut' },
+      };
+
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#080b12] py-28 text-white"
+      className="relative overflow-hidden bg-[#05070b] py-24 text-white sm:py-32"
     >
-      {/* Background */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[15%] top-[15%] h-72 w-72 rounded-full bg-blue-600/5 blur-[120px]" />
-        <div className="absolute bottom-[10%] right-[10%] h-80 w-80 rounded-full bg-violet-600/5 blur-[130px]" />
-
-        <div
-          className="absolute inset-0 opacity-[0.025]"
-          style={{
-            backgroundImage:
-              'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
-            backgroundSize: '60px 60px',
-          }}
-        />
+      {/* Same blue/violet light as the hero particles, kept very faint */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="absolute -left-24 top-20 h-80 w-80 rounded-full bg-blue-600/[0.06] blur-[130px]" />
+        <div className="absolute -right-24 bottom-32 h-96 w-96 rounded-full bg-violet-600/[0.06] blur-[150px]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-
-        {/* Header */}
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        {/* Story */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-20 max-w-3xl"
+          {...reveal}
+          className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20"
         >
-          <div className="mb-5 flex items-center gap-3">
-            <span className="h-px w-10 bg-blue-500" />
-
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-blue-400">
-              About me
-            </span>
+          <div className="mx-auto w-full max-w-sm lg:mx-0 lg:sticky lg:top-28 lg:self-start">
+            <div className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] p-1.5">
+              {personalInfo.profilePicture ? (
+                <img
+                  src={personalInfo.profilePicture}
+                  alt={personalInfo.name}
+                  loading="lazy"
+                  className="aspect-[4/5] w-full rounded-lg object-cover"
+                />
+              ) : (
+                <div className="flex aspect-[4/5] w-full items-center justify-center rounded-lg bg-white/[0.04] text-5xl font-semibold text-gray-600">
+                  {personalInfo.name?.[0]}
+                </div>
+              )}
+            </div>
+            <p className="mt-4 text-sm text-gray-500">
+              {personalInfo.name}, full-stack developer
+            </p>
           </div>
 
-          <h2 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            I build digital products
-            <span className="text-blue-500"> that solve problems.</span>
-          </h2>
+          <div>
+            <h2 className="max-w-2xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+              I build web products that solve real problems.
+            </h2>
 
-          <p className="mt-6 max-w-2xl text-base leading-8 text-gray-400 sm:text-lg">
-            I'm a full-stack developer focused on building practical,
-            scalable web applications. I enjoy working across the stack —
-            from interfaces users interact with to the APIs and databases
-            powering them.
-          </p>
-        </motion.div>
-
-        {/* Main story */}
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-
-          {/* Profile */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="relative mx-auto w-full max-w-md"
-          >
-            <div className="absolute -inset-4 rounded-[2rem] border border-blue-500/10" />
-
-            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0d111a] p-2">
-              <img
-                src={personalInfo.profilePicture}
-                alt={personalInfo.name}
-                className="aspect-[4/5] w-full rounded-[1.35rem] object-cover"
-              />
-
-              <div className="absolute inset-x-5 bottom-5 rounded-xl border border-white/10 bg-[#080b12]/85 p-4 backdrop-blur-md">
-                <div className="flex items-center gap-3">
-                  <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400" />
-
-                  <div>
-                    <p className="text-sm font-semibold text-white">
-                      Available for freelance work
-                    </p>
-
-                    <p className="mt-0.5 text-xs text-gray-500">
-                      Building useful things on the web
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Decorative element */}
-            <div className="absolute -bottom-6 -right-6 -z-10 h-28 w-28 rounded-2xl border border-blue-500/20 bg-blue-500/5" />
-          </motion.div>
-
-          {/* Story */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-blue-400">
-              The developer behind the code
+            <p className="mt-6 max-w-xl text-lg leading-8 text-gray-300">
+              I'm a full-stack developer focused on practical, scalable web
+              applications, from the interface people use to the APIs and
+              databases behind it.
             </p>
 
-            <h3 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Curious by nature.
-              <br />
-              <span className="text-gray-500">Builder by choice.</span>
-            </h3>
-
-            <div className="mt-7 space-y-5 text-base leading-8 text-gray-400">
+            <div className="mt-6 max-w-xl space-y-5 text-base leading-8 text-gray-400">
               <p>
-                My journey into technology started with curiosity — wanting
-                to understand how websites and applications actually work.
-                That curiosity turned into a passion for building things.
+                I got into technology out of curiosity about how websites and
+                applications actually work. That curiosity turned into a habit
+                of building things.
               </p>
-
               <p>
-                Today, I work across frontend and backend development,
-                creating applications that combine thoughtful interfaces
-                with reliable systems behind the scenes.
-              </p>
-
-              <p>
-                I particularly enjoy backend development, APIs, databases,
-                and solving the problems that aren't always visible on the
-                screen.
+                Today I work across the frontend and backend, pairing
+                thoughtful interfaces with dependable systems. I enjoy the
+                parts users never see: APIs, databases and the problems that
+                don't show up on screen.
               </p>
             </div>
 
-            {/* Focus */}
-            <div className="mt-8 space-y-3">
-              {[
-                'Clean and maintainable code',
-                'Responsive and accessible interfaces',
-                'Reliable backend systems and APIs',
-                'Continuous learning and improvement',
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-3 text-sm text-gray-300"
-                >
-                  <CheckCircleIcon className="h-5 w-5 shrink-0 text-blue-400" />
+            <ul className="mt-8 max-w-xl divide-y divide-white/10 border-y border-white/10">
+              {values.map((item) => (
+                <li key={item} className="py-3 text-sm text-gray-300">
                   {item}
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
+                className="group inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-600/20 transition-colors hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
               >
-                Explore my work
-
-                <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                View projects
+                <ArrowRightIcon className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
               </a>
-
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-gray-300 transition hover:bg-white/[0.07] hover:text-white"
+                className="inline-flex items-center rounded-lg border border-white/15 bg-white/[0.04] px-6 py-3 font-semibold text-gray-100 transition-colors hover:bg-white/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
               >
-                Let's talk
+                Contact me
               </a>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
 
-        {/* Approach */}
-        <div className="mt-32">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mb-10"
-          >
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-400">
-              How I work
-            </p>
+        {/* How I work: a real sequence, so it keeps its numbers */}
+        <motion.div {...reveal} className="mt-28 sm:mt-36">
+          <h3 className="text-3xl font-semibold tracking-tight">
+            How I work
+          </h3>
+          <p className="mt-3 max-w-xl text-gray-400">
+            Three steps, repeated on every project.
+          </p>
 
-            <h3 className="mt-3 text-3xl font-bold text-white">
-              From idea to product.
-            </h3>
-          </motion.div>
-
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-3">
-            {approach.map((item, index) => (
-              <motion.div
-                key={item.number}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-[#0d111a] p-7 transition hover:bg-[#10151f]"
-              >
-                <span className="font-mono text-sm text-blue-500">
-                  {item.number}
-                </span>
-
-                <h4 className="mt-5 text-xl font-bold text-white">
-                  {item.title}
-                </h4>
-
-                <p className="mt-3 text-sm leading-7 text-gray-500">
-                  {item.description}
+          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+            {approach.map((step, i) => (
+              <li key={step.title} className="relative md:pt-10">
+                {/* Timeline rail */}
+                <span
+                  className="absolute left-0 top-0 hidden h-px w-full bg-white/10 md:block"
+                  aria-hidden="true"
+                />
+                <span
+                  className="absolute left-0 top-[-4px] hidden h-2 w-2 rounded-full bg-blue-400 md:block"
+                  aria-hidden="true"
+                />
+                <p className="text-sm font-medium text-blue-300">Step {i + 1}</p>
+                <h4 className="mt-2 text-xl font-semibold">{step.title}</h4>
+                <p className="mt-3 max-w-sm text-sm leading-7 text-gray-400">
+                  {step.text}
                 </p>
-              </motion.div>
+              </li>
+            ))}
+          </ol>
+        </motion.div>
+
+        {/* Toolkit: rows, echoing the stack strip in the hero */}
+        <motion.div {...reveal} className="mt-28 sm:mt-36">
+          <h3 className="text-3xl font-semibold tracking-tight">Toolkit</h3>
+          <p className="mt-3 max-w-xl text-gray-400">
+            The technologies I use day to day.
+          </p>
+
+          <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
+            {toolkit.map(({ icon: Icon, title, description, skills }) => (
+              <div
+                key={title}
+                className="grid gap-4 py-7 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-10"
+              >
+                <div className="flex items-start gap-3">
+                  <Icon
+                    className="mt-0.5 h-5 w-5 shrink-0 text-blue-300"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <h4 className="font-medium text-gray-100">{title}</h4>
+                    <p className="mt-1 text-sm text-gray-500">{description}</p>
+                  </div>
+                </div>
+
+                <ul className="flex flex-wrap gap-2">
+                  {skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-gray-300"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
-        </div>
-
-        {/* Toolkit */}
-        <div className="mt-32">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-10"
-          >
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-400">
-              My toolkit
-            </p>
-
-            <h3 className="mt-3 text-3xl font-bold text-white">
-              Technologies I use.
-            </h3>
-          </motion.div>
-
-          <div className="grid gap-5 md:grid-cols-2">
-            <SkillGroup
-              icon={CodeBracketIcon}
-              title="Frontend"
-              description="Building responsive interfaces and polished user experiences."
-              skills={techStacks.frontend}
-            />
-
-            <SkillGroup
-              icon={ServerIcon}
-              title="Backend"
-              description="Building APIs and server-side systems that power applications."
-              skills={techStacks.backend}
-            />
-
-            <SkillGroup
-              icon={WrenchScrewdriverIcon}
-              title="Database"
-              description="Designing data models and working with reliable persistence layers."
-              skills={techStacks.database}
-            />
-
-            <SkillGroup
-              icon={PaintBrushIcon}
-              title="Tools"
-              description="The tools I use to design, develop, test, and ship products."
-              skills={techStacks.tools}
-            />
-          </div>
-        </div>
-
+        </motion.div>
       </div>
     </section>
   );
