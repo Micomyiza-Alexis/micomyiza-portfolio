@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import {
   ArrowUpRightIcon, ArrowRightIcon, CodeBracketIcon, CommandLineIcon,
   EnvelopeIcon, MapPinIcon, CheckBadgeIcon, Bars3Icon, XMarkIcon,
-  GithubIcon
 } from '@heroicons/react/24/outline';
 import { personalInfo, projects, skillsData } from './data';
 
